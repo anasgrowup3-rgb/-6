@@ -22,3 +22,4 @@ let ws;$('connect').onclick=()=>{let url=$('wsurl').value.trim();if(!url){$('err
 let last=performance.now();function tick(now){requestAnimationFrame(tick);let dt=Math.min(.05,(now-last)/1000);last=now;seconds+=dt;for(let a of actors){a.phase+=dt;if(Math.random()<dt*.02){a.tx=a.x+(Math.random()-.5)*12;a.tz=a.z+(Math.random()-.5)*12}a.x+=(a.tx-a.x)*dt*.2;a.z+=(a.tz-a.z)*dt*.2;a.g.position.set(a.x,Math.sin(a.phase)*.08,a.z)}$('clock').textContent='DAY '+(1+Math.floor(seconds/180));cameraUpdate();renderer.render(scene,camera)}requestAnimationFrame(tick);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
 </script></body></html>
+<!-- LIVE WORLD deployment refresh -->
